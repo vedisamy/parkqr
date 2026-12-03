@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create, customize and download QR codes for links, text, Wi-Fi, contacts, email, phone and more." />
+  <meta name="theme-color" content="#f6f7fb" />
+  <title>PARK QR — Free QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QR Studio home"><span class="brand-mark">▦</span><span>PARK<span class="brand-accent">QR</span></span></a>
+    <nav class="desktop-nav"><a href="#generator" class="active">Generator</a><a href="#how-it-works">How it works</a><a href="#features">Features</a></nav>
+    <div class="top-actions"><button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">☾</button><a class="top-cta" href="#generator">Create QR <span>↗</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> FREE ONLINE QR GENERATOR</div>
+        <h1>Make your ideas<br><span>scannable.</span></h1>
+        <p>Create beautiful, custom QR codes in seconds. Add your brand, choose your style, and download in the format you need.</p>
+        <div class="hero-points"><span>✓ No sign-up required</span><span>✓ Private by design</span><span>✓ Instant downloads</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-tag tag-one">✦ Custom styles</div>
+        <div class="floating-tag tag-two">↗ Ready to share</div>
+        <div class="hero-qr"><div class="mini-qr"><i></i><i></i><i></i><b></b><b></b><b></b><em></em></div></div>
+      </div>
+    </section>
+
+    <section class="workspace section-wrap" id="generator">
+      <div class="section-heading"><div><div class="eyebrow">YOUR QR WORKSPACE</div><h2>QR Code Generator</h2><p>Choose a content type, enter your details, and make it yours.</p></div><div class="privacy-pill">🔒 Generated in your browser</div></div>
+      <div class="builder-grid">
+        <section class="panel input-panel">
+          <div class="panel-title"><span class="step">01</span><div><h3>Choose your content</h3><p>What should your QR code open?</p></div></div>
+          <div class="type-grid" id="typeGrid">
+            <button class="type-btn selected" data-type="url"><span>↗</span>URL</button>
+            <button class="type-btn" data-type="text"><span>▤</span>Text</button>
+            <button class="type-btn" data-type="wifi"><span>⌁</span>Wi-Fi</button>
+            <button class="type-btn" data-type="vcard"><span>♙</span>Contact</button>
+            <button class="type-btn" data-type="email"><span>✉</span>Email</button>
+            <button class="type-btn" data-type="phone"><span>☎</span>Phone</button>
+            <button class="type-btn" data-type="sms"><span>▣</span>SMS</button>
+            <button class="type-btn" data-type="location"><span>⌖</span>Location</button>
+            <button class="type-btn" data-type="whatsapp"><span>◉</span>WhatsApp</button>
+            <button class="type-btn" data-type="upi"><span>₹</span>UPI</button>
+          </div>
+          <div class="form-divider"></div>
+          <div class="panel-title compact"><span class="step">02</span><div><h3>Enter your information</h3><p id="formHint">Paste the website address you want to share.</p></div></div>
+          <form id="qrForm" autocomplete="on">
+            <div id="dynamicFields"></div>
+            <div class="error-msg" id="errorMsg" role="alert"></div>
+            <button class="primary-btn generate-btn" type="submit">Generate QR Code <span>→</span></button>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-title"><span class="step">03</span><div><h3>Preview & download</h3><p>Your QR code updates as you customize it.</p></div></div>
+          <div class="preview-stage">
+            <div class="qr-paper"><div id="qrPreview"><div class="empty-qr"><span>▦</span><small>Your QR code<br>will appear here</small></div></div></div>
+            <div class="preview-caption"><strong id="previewTitle">Your QR code</strong><span id="previewStatus">Ready when you are</span></div>
+          </div>
+          <div class="customize">
+            <div class="customize-head"><h3>Customize design</h3><span class="pro-label">MAKE IT YOURS</span></div>
+            <div class="custom-grid">
+              <label>QR color <span class="color-control"><input id="dotColor" type="color" value="#172554"><b id="dotHex">#172554</b></span></label>
+              <label>Background <span class="color-control"><input id="bgColor" type="color" value="#ffffff"><b id="bgHex">#FFFFFF</b></span></label>
+              <label>Size <select id="qrSize"><option value="220">Small</option><option value="280" selected>Medium</option><option value="360">Large</option><option value="480">Extra large</option></select></label>
+              <label>Pattern <select id="dotStyle"><option value="square">Square</option><option value="dots">Dots</option><option value="rounded">Rounded</option><option value="classy">Classy</option><option value="extra-rounded">Extra rounded</option></select></label>
+              <label class="upload-label">Center logo <span class="upload-control"><input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp"><span>＋ Upload logo</span></span></label>
+              <label>Error correction <select id="qrError"><option value="L">Low</option><option value="M">Medium</option><option value="Q">Quartile</option><option value="H" selected>High</option></select></label>
+            </div>
+            <div class="download-row">
+              <button id="downloadPng" class="download-btn primary-download">↓ Download PNG</button>
+              <button id="downloadSvg" class="download-btn">↓ SVG</button>
+              <button id="downloadJpg" class="download-btn">↓ JPG</button>
+            </div>
+            <button id="copyImage" class="text-action">▣ Copy QR image</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="history-section section-wrap">
+      <div class="history-head"><div><div class="eyebrow">YOUR RECENT WORK</div><h2>Recently generated</h2><p>Your last QR codes are saved on this device only.</p></div><button id="clearHistory" class="clear-btn">Clear history</button></div>
+      <div id="historyList" class="history-list"><div class="history-empty">Your generated QR codes will show up here.</div></div>
+    </section>
+
+    <section class="info-section section-wrap" id="how-it-works">
+      <div class="eyebrow">SIMPLE BY DESIGN</div><h2>From idea to QR in <span>three steps.</span></h2>
+      <div class="steps-grid"><article><div class="step-icon">01</div><h3>Choose a type</h3><p>Select a link, text, Wi-Fi, contact card, email, phone number or more.</p></article><article><div class="step-icon">02</div><h3>Make it yours</h3><p>Personalize the colors, pattern, size and optional center logo.</p></article><article><div class="step-icon">03</div><h3>Download & share</h3><p>Export a crisp PNG, scalable SVG or JPG and share it anywhere.</p></article></div>
+    </section>
+
+    <section class="features-section section-wrap" id="features">
+      <div class="eyebrow">BUILT FOR EVERYDAY USE</div><h2>Everything you need.<br><span>Nothing you don't.</span></h2>
+      <div class="feature-grid"><article><span>⚡</span><h3>Instant generation</h3><p>Create a QR code in your browser without waiting for a server.</p></article><article><span>🎨</span><h3>Your style, your brand</h3><p>Choose colors and patterns that match your business or project.</p></article><article><span>🔐</span><h3>Privacy-first</h3><p>Your QR content stays in your browser. No account is needed.</p></article><article><span>📦</span><h3>Flexible exports</h3><p>Download PNG, SVG or JPG for print and digital use.</p></article></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">▦</span><span>PARK<span class="brand-accent">QR</span></span></a><p>Make your ideas scannable.</p><span>© <span id="year"></span> QR Studio. Free to use.</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
